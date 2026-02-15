@@ -16,7 +16,8 @@ if (isDevelopment) {
 const envSchema = z.object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     APP_STAGE: z.enum(['dev', 'test', 'production']).default('dev'),
-    PORT: z.coerce.number().positive().default(3000)
+    PORT: z.coerce.number().positive().default(3000),
+    DATABASE_URL: z.string().startsWith('postgresql://')
 })
 
 export type Env = z.infer<typeof envSchema>
