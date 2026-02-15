@@ -18,3 +18,4 @@ app.get('/health', (req, res) => {
 })
 
 export { app }
+export default app
