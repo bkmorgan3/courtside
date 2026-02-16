@@ -1,5 +1,6 @@
 import { pgTable, uuid, varchar, text, timestamp, boolean, integer, check } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
+import { createInsertSchema } from 'drizzle-zod'
 
 export const users = pgTable('users', {
     id: uuid('id').primaryKey().defaultRandom(),
@@ -17,6 +18,7 @@ export const users = pgTable('users', {
     skillLevelCheck: check('skill_level_check', sql`${table.skillLevel} IN ('beginner', 'intermediate', 'advanced', 'pro')`)
 }))
 
-// export const courts = pgTable('courts', {
+export type User = typeof users.$inferSelect
+export type NewUser = typeof users.$inferInsert
 
-// })
+export const insertUserSchema = createInsertSchema(users)
