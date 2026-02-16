@@ -2,9 +2,10 @@ import express from 'express'
 import cors from 'cors'
 import morgan from 'morgan'
 import helmet from 'helmet'
-import { isTest } from '../env'
-import userRoutes from './routes/userRoutes'
-import courtRoutes from './routes/courtRoutes'
+import { isTest } from '../env.ts'
+import userRoutes from './routes/userRoutes.ts'
+import courtRoutes from './routes/courtRoutes.ts'
+import authRoutes from './routes/authRoutes.ts'
 
 const app = express()
 app.use(helmet())
@@ -14,6 +15,7 @@ app.use(express.urlencoded({ extended: true }))
 app.use(morgan('dev', {
     skip: () => isTest()
 }))
+app.use('/api/auth', authRoutes)
 app.use('/api/users', userRoutes)
 app.use('/api/courts', courtRoutes)
 
