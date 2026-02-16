@@ -16,3 +16,7 @@ export const users = pgTable('users', {
 },(table) => ({
     skillLevelCheck: check('skill_level_check', sql`${table.skillLevel} IN ('beginner', 'intermediate', 'advanced', 'pro')`)
 }))
+
+// export const courts = pgTable('courts', {
+
+// })
