@@ -17,7 +17,10 @@ const envSchema = z.object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     APP_STAGE: z.enum(['dev', 'test', 'production']).default('dev'),
     PORT: z.coerce.number().positive().default(3000),
-    DATABASE_URL: z.string().startsWith('postgresql://')
+    DATABASE_URL: z.string().startsWith('postgresql://'),
+    BCRYPT_ROUNDS: z.coerce.number().min(10).max(20).default(12),
+    JWT_SECRET: z.string().min(32, 'Must be at least 32 chars long'),
+    JWT_EXPIRES_IN: z.string().default('7d')
 })
 
 export type Env = z.infer<typeof envSchema>

@@ -6,6 +6,9 @@ export const users = pgTable('users', {
     id: uuid('id').primaryKey().defaultRandom(),
     email: varchar('email', {length: 255}).notNull().unique(),
     username: varchar('username', {length: 50}).notNull().unique(),
+    password: varchar('password', {
+    length: 255,
+    }).notNull(),
     skillLevel: varchar('skill_level', {length: 20}),
     locationCity: varchar('location_city', {length: 20}),
     locationState: varchar('location_state', {length: 10}),
